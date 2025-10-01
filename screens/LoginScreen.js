@@ -11,7 +11,8 @@ import {
 import React, { useState, useEffect } from "react";
 import { MaterialIcons, AntDesign } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import io from "socket.io-client";
 

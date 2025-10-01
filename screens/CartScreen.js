@@ -8,7 +8,7 @@ import {
   Alert,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import api from "api";
+// import api from "api";
 import api from "../utils/api";
 
 export default function CartScreen({ navigation }) {

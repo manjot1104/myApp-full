@@ -8,7 +8,7 @@ import {
   StyleSheet,
 } from "react-native";
 import io from "socket.io-client";
-import api from "api";
+// import api from "api";
 import api from "../utils/api";
 
 const socket = io(" "); // Backend URL

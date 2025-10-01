@@ -1,7 +1,8 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import { View, Text, FlatList, Image, StyleSheet, TouchableOpacity, Alert } from "react-native";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "@react-navigation/native";
 

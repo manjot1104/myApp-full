@@ -7,7 +7,9 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
+
 
 export default function RetailerListScreen({ navigation, route }) {
   const [retailers, setRetailers] = useState([]);

@@ -10,7 +10,8 @@ import {
   ActivityIndicator,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function ProductFormScreen({ route, navigation }) {

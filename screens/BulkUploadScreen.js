@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
-import api from "api";
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import api from "../utils/api";
 

@@ -9,7 +9,8 @@ import {
   SafeAreaView,
   KeyboardAvoidingView,
 } from "react-native";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
 import { useNavigation } from "@react-navigation/native";
 
 const OtpVerificationScreen = ({ route }) => {

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, Button, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
+
 
 export default function OrdersDashboard() {
   const [orders, setOrders] = useState([]);

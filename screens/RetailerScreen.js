@@ -10,7 +10,8 @@ import {
   Switch,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
 import { useTheme } from "../theme/ThemeContext";
 
 export default function HomeScreen({ navigation }) {
@@ -51,7 +52,7 @@ export default function HomeScreen({ navigation }) {
 
 
   const fetchProducts = async (authToken) => {
-    const res = await api.get(" /products", {
+    const res = await api.get("/products", {
       headers: { Authorization: `Bearer ${authToken}` },
     });
     setProducts(res.data);
@@ -73,14 +74,14 @@ export default function HomeScreen({ navigation }) {
       onPress={() =>
         navigation.navigate("ProductDetails", {
           product: item,
-          retailerId: retailerId, // ✅ pass retailerId
+          retailerId: retailerId, //  pass retailerId
           
         })
       }
     >
       {item.image_url ? (
         <Image
-          source={{ uri: ` ${item.image_url}` }}
+          source={{ uri: `${item.image_url}` }}
           style={styles.image}
         />
       ) : (

@@ -14,8 +14,7 @@ import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useTheme } from "../theme/ThemeContext";
 import { io } from "socket.io-client";
 
-// ✅ Android Emulator ke liye localhost = 10.0.2.2
-const socket = io(" ");
+const socket = io("");
 
 export default function WholesalerScreen({ navigation }) {
   const { mode, toggleTheme } = useTheme();
@@ -24,7 +23,6 @@ export default function WholesalerScreen({ navigation }) {
   const [bannerMsg, setBannerMsg] = useState("");
   const [bannerAnim] = useState(new Animated.Value(-100));
 
-  // 📩 Banner show karne ka function
   const showBanner = (message) => {
     setBannerMsg(message);
     Animated.timing(bannerAnim, {
@@ -42,7 +40,7 @@ export default function WholesalerScreen({ navigation }) {
     }, 3000);
   };
 
-  // ✅ Wholesaler ko DB se apna Id milega (AsyncStorage se)
+  // Wholesaler ko DB se apna Id milega (AsyncStorage se)
   useEffect(() => {
     const fetchUser = async () => {
       const id = await AsyncStorage.getItem("userId");
@@ -51,7 +49,7 @@ export default function WholesalerScreen({ navigation }) {
     fetchUser();
   }, []);
 
-  // ✅ Socket par direct new messages listen karo
+  // Socket par direct new messages listen karo
   useEffect(() => {
     socket.on("newChatMessage", (msg) => {
       if (msg?.text) {
@@ -71,17 +69,17 @@ export default function WholesalerScreen({ navigation }) {
     navigation.reset({ index: 0, routes: [{ name: "Login" }] });
   };
 
-  // ⬇️ WholesalerScreen ke andar add karo
+  // WholesalerScreen ke andar add karo
 const startChat = (retailerId) => {
   if (!wholesalerId) {
     Alert.alert("Error", "Wholesaler ID not found");
     return;
   }
 
-  // ✅ Backend ko event bhejo
+  //Backend ko event bhejo
   socket.emit("startChat", { wholesalerId, retailerId });
 
-  // ✅ Chat screen pe jao
+  //  Chat screen pe jao
   navigation.navigate("ChatScreen", { wholesalerId, retailerId });
 };
 
@@ -123,14 +121,14 @@ const startChat = (retailerId) => {
         { backgroundColor: mode === "light" ? "#f8f9fa" : "#121212" },
       ]}
     >
-      {/* 🔔 Banner Notification */}
+      {/*Banner Notification */}
       <Animated.View
         style={[styles.banner, { transform: [{ translateY: bannerAnim }] }]}
       >
         <Text style={styles.bannerText}>📩 {bannerMsg}</Text>
       </Animated.View>
 
-      {/* 🌗 Toggle Button */}
+      {/* Toggle Button */}
       <View style={styles.toggleContainer}>
         <Text
           style={{
@@ -143,7 +141,7 @@ const startChat = (retailerId) => {
         <Switch value={mode === "dark"} onValueChange={toggleTheme} />
       </View>
 
-      {/* 🚪 Logout Button */}
+      {/*  Logout Button */}
       <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
         <Ionicons name="log-out-outline" size={22} color="white" />
         <Text style={styles.logoutText}>Logout</Text>
@@ -155,12 +153,12 @@ const startChat = (retailerId) => {
         Wholesaler Portal
       </Text>
 
-      {/* 💬 Chat Button with Badge */}
+      {/* Chat Button with Badge */}
       <TouchableOpacity
         style={styles.chatButton}
         onPress={() => {
           setNewMessages(0);
-          navigation.navigate("RetailerList", { wholesalerId,startChat: startChat,  }); // ✅ Retailer list me jaayega
+          navigation.navigate("RetailerList", { wholesalerId,startChat: startChat,  }); // Retailer list me jaayega
         }}
       >
         <Text style={styles.chatButtonText}>Start Chat</Text>
@@ -171,7 +169,7 @@ const startChat = (retailerId) => {
         )}
       </TouchableOpacity>
 
-      {/* 📋 Menu Cards */}
+      {/*  Menu Cards */}
       <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
         <MenuCard
           title="View Product List"

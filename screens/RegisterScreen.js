@@ -14,7 +14,8 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { AntDesign } from "@expo/vector-icons";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
-import api from "api";
+// import api from "api";
+import api from "../utils/api";
 
 
 
@@ -23,7 +24,7 @@ const RegisterScreen = () => {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-const [role, setRole] = useState("");
+  const [role, setRole] = useState("");
   const navigation = useNavigation();
   const handleRegister = () => {
     const user = {
